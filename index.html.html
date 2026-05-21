@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ahmed Abosamra — AI Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#03050a;--bg2:#070b14;--bg3:#0b1120;
+--glass:rgba(255,255,255,0.03);--glass2:rgba(255,255,255,0.06);
+--border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.1);
+--c1:#38bdf8;--c2:#818cf8;--c3:#34d399;--c4:#f472b6;
+--text:#e2e8f0;--muted:#64748b;--soft:#94a3b8;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;line-height:1.6}
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.45}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:0 60px;height:68px;background:rgba(3,5,10,0.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:all .3s}
+nav.sc{background:rgba(3,5,10,0.97);border-color:var(--border2)}
+.nb{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;letter-spacing:-.5px;color:var(--c1);text-decoration:none}
+.nl{display:flex;gap:32px;list-style:none}
+.nl a{font-size:12px;font-family:'JetBrains Mono',monospace;letter-spacing:.5px;color:var(--muted);text-decoration:none;transition:color .2s}
+.nl a:hover{color:var(--c1)}
+.ncta{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;padding:9px 20px;border-radius:6px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#03050a;font-weight:700;text-decoration:none;transition:opacity .2s,transform .2s}
+.ncta:hover{opacity:.88;transform:translateY(-1px)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 40px;position:relative;z-index:1}
+#hero{min-height:100vh;display:flex;align-items:center;padding:100px 0 60px;position:relative;overflow:hidden}
+.hgrid{display:grid;grid-template-columns:1fr 420px;gap:80px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.2);border-radius:20px;padding:6px 14px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--c1);margin-bottom:24px;opacity:0;animation:sU .6s .2s forwards}
+.chip::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--c3);animation:blink 2s infinite}
+.h1{font-family:'Syne',sans-serif;font-size:clamp(52px,6.5vw,88px);font-weight:800;line-height:1;letter-spacing:-2px;opacity:0;animation:sU .6s .35s forwards}
+.h1 .gr{background:linear-gradient(135deg,var(--c1) 0%,var(--c2) 50%,var(--c4) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.roles{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;opacity:0;animation:sU .6s .5s forwards}
+.rtag{font-size:11px;font-family:'JetBrains Mono',monospace;padding:5px 12px;border-radius:4px;border:1px solid var(--border2);color:var(--soft);transition:all .2s;cursor:default}
+.rtag:hover{border-color:var(--c1);color:var(--c1);background:rgba(56,189,248,.05)}
+.bio{margin-top:26px;font-size:15.5px;line-height:1.75;color:var(--soft);max-width:540px;opacity:0;animation:sU .6s .65s forwards}
+.actions{margin-top:38px;display:flex;gap:14px;opacity:0;animation:sU .6s .8s forwards}
+.bs{display:inline-flex;align-items:center;gap:8px;background:var(--c1);color:#03050a;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.5px;padding:13px 26px;border-radius:8px;text-decoration:none;transition:all .2s}
+.bs:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(56,189,248,.25)}
+.bo{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border2);color:var(--soft);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.5px;padding:13px 26px;border-radius:8px;text-decoration:none;transition:all .2s}
+.bo:hover{border-color:var(--c1);color:var(--c1)}
+.hcard{background:var(--glass2);border:1px solid var(--border2);border-radius:24px;padding:38px 30px;backdrop-filter:blur(16px);position:relative;overflow:hidden;opacity:0;animation:fI .8s .6s forwards}
+.hcard::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(56,189,248,.04) 0%,rgba(129,140,248,.04) 100%)}
+.hcl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+.hcs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hcst{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:18px 14px;text-align:center;transition:border-color .2s;cursor:default}
+.hcst:hover{border-color:var(--c1)}
+.hcn{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hcd{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.hdiv{height:1px;background:var(--border);margin:22px 0}
+.hcf{display:flex;flex-direction:column;gap:9px}
+.hcfl{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--soft);padding:9px 13px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:8px}
+.hcfl-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+section{padding:110px 0;position:relative;z-index:1}
+.s2{background:var(--bg2)}
+.ey{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--c1);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.ey::before{content:'';width:32px;height:1px;background:var(--c1)}
+.st{font-family:'Syne',sans-serif;font-size:clamp(36px,4vw,56px);font-weight:800;letter-spacing:-1.5px;line-height:1.05;margin-bottom:16px}
+.ss{font-size:15px;color:var(--muted);max-width:520px;line-height:1.7}
+.srow{display:flex;gap:0;border:1px solid var(--border2);border-radius:16px;overflow:hidden;margin-top:70px;background:var(--glass)}
+.sb{flex:1;padding:34px 24px;text-align:center;border-right:1px solid var(--border);transition:background .2s;cursor:default}
+.sb:last-child{border-right:none}
+.sb:hover{background:rgba(56,189,248,.04)}
+.sbn{font-family:'Syne',sans-serif;font-size:50px;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:7px}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start;margin-top:56px}
+.atext p{font-size:15px;color:var(--soft);line-height:1.8;margin-bottom:16px}
+.atext p strong{color:var(--text)}
+.aidcol{display:flex;flex-direction:column;gap:11px}
+.idc{display:flex;align-items:center;gap:14px;padding:15px 18px;background:var(--glass);border:1px solid var(--border);border-radius:10px;transition:all .2s;cursor:default}
+.idc:hover{border-color:rgba(56,189,248,.3);background:rgba(56,189,248,.04);transform:translateX(4px)}
+.idico{font-size:20px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:rgba(56,189,248,.08);border-radius:8px;flex-shrink:0}
+.idtxt h4{font-size:13.5px;font-weight:600;margin-bottom:1px}
+.idtxt p{font-size:12px;color:var(--muted)}
+.twrap{margin-top:56px;position:relative;padding-left:40px}
+.tline{position:absolute;left:12px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--c1),var(--c2),var(--c3),transparent);border-radius:2px}
+.ti{position:relative;margin-bottom:44px;opacity:0;transform:translateX(-14px);transition:all .5s}
+.ti.vis{opacity:1;transform:translateX(0)}
+.tdot{position:absolute;left:-46px;top:20px;width:13px;height:13px;border-radius:50%;border:2px solid var(--c1);background:var(--bg);box-shadow:0 0 14px rgba(56,189,248,.5)}
+.tnum{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--c1);text-transform:uppercase;margin-bottom:7px}
+.tc{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:26px 30px;transition:all .25s}
+.tc:hover{border-color:rgba(56,189,248,.25);box-shadow:0 8px 40px rgba(0,0,0,.4);transform:translateY(-2px)}
+.tc h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:9px}
+.tc p{font-size:13.5px;color:var(--muted);line-height:1.7}
+.ttags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.tt{font-size:10px;font-family:'JetBrains Mono',monospace;letter-spacing:.5px;padding:4px 10px;border-radius:4px;background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.15);color:var(--c1)}
+.tt.g{background:rgba(52,211,153,.07);border-color:rgba(52,211,153,.2);color:var(--c3)}
+.tt.p{background:rgba(129,140,248,.07);border-color:rgba(129,140,248,.2);color:var(--c2)}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:56px}
+.ec{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:26px;position:relative;overflow:hidden;transition:all .3s;opacity:0;transform:translateY(18px)}
+.ec.vis{opacity:1;transform:translateY(0)}
+.ec::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--c1),var(--c2));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.ec:hover::before{transform:scaleX(1)}
+.ec:hover{border-color:rgba(56,189,248,.2);transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.eico{font-size:28px;margin-bottom:16px}
+.ec h3{font-family:'Syne',sans-serif;font-size:15.5px;font-weight:700;margin-bottom:9px;line-height:1.3}
+.ec p{font-size:13px;color:var(--muted);line-height:1.65}
+.en{position:absolute;top:20px;right:22px;font-family:'Syne',sans-serif;font-size:52px;font-weight:800;color:rgba(255,255,255,.025)}
+.crow{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:44px}
+.cp{display:flex;align-items:center;gap:10px;padding:13px 22px;background:var(--glass);border:1px solid var(--border2);border-radius:12px;font-size:14px;font-weight:500;color:var(--soft);transition:all .2s;cursor:default}
+.cp:hover{border-color:var(--c1);color:var(--c1);background:rgba(56,189,248,.05);transform:translateY(-2px)}
+.cdot{width:8px;height:8px;border-radius:50%;background:var(--c3)}
+.slayout{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:56px}
+.sg{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:30px}
+.sg h4{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--c2);margin-bottom:22px}
+.skr{margin-bottom:16px}
+.skm{display:flex;justify-content:space-between;margin-bottom:5px}
+.skn{font-size:13px;color:var(--text)}
+.skp{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted)}
+.skt{height:3px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.skf{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--c1),var(--c2));transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.tc2{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.ctag{padding:7px 14px;background:var(--glass);border:1px solid var(--border);border-radius:6px;font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--soft);transition:all .2s;cursor:default}
+.ctag:hover{border-color:var(--c1);color:var(--c1);background:rgba(56,189,248,.05)}
+.strgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:56px}
+.strc{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:30px 24px;text-align:center;transition:all .25s;opacity:0;transform:translateY(14px)}
+.strc.vis{opacity:1;transform:translateY(0)}
+.strc:hover{border-color:rgba(52,211,153,.3);transform:translateY(-4px)}
+.strico{font-size:34px;margin-bottom:14px}
+.strc h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:7px}
+.strc p{font-size:12.5px;color:var(--muted);line-height:1.6}
+.vbox{max-width:800px;margin:56px auto 0;background:var(--glass);border:1px solid var(--border2);border-radius:24px;padding:56px 60px;position:relative;overflow:hidden}
+.vbox::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(56,189,248,.04) 0%,rgba(129,140,248,.04) 100%)}
+.vq{font-family:'Syne',sans-serif;font-size:clamp(18px,2.2vw,24px);font-weight:700;line-height:1.55;letter-spacing:-.5px;color:var(--text);position:relative;margin-bottom:30px}
+.vgs{display:flex;flex-wrap:wrap;gap:11px;position:relative}
+.vg{display:flex;align-items:center;gap:8px;padding:9px 17px;background:rgba(255,255,255,.03);border:1px solid var(--border2);border-radius:8px;font-size:13px;color:var(--soft)}
+.vgd{width:6px;height:6px;border-radius:50%;background:var(--c1);flex-shrink:0}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;margin-top:56px}
+.ctabig{font-family:'Syne',sans-serif;font-size:clamp(38px,5vw,62px);font-weight:800;letter-spacing:-2px;line-height:1}
+.ctabig .hi{background:linear-gradient(135deg,var(--c1),var(--c4));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ctasub{font-size:14.5px;color:var(--muted);margin-top:14px;line-height:1.7;max-width:400px}
+.clnks{display:flex;flex-direction:column;gap:13px}
+.clnk{display:flex;align-items:center;gap:15px;padding:18px 22px;background:var(--glass);border:1px solid var(--border);border-radius:14px;text-decoration:none;color:var(--text);transition:all .2s}
+.clnk:hover{border-color:var(--c1);transform:translateX(4px)}
+.clnico{width:42px;height:42px;border-radius:10px;background:rgba(56,189,248,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:17px}
+.clntxt .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+.clntxt .val{font-size:13.5px;font-weight:500}
+footer{padding:36px 0;border-top:1px solid var(--border);position:relative;z-index:1}
+.fi{display:flex;justify-content:space-between;align-items:center}
+.fb{font-family:'Syne',sans-serif;font-weight:800;font-size:15px;letter-spacing:-.5px;color:var(--muted)}
+.fc{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+.rev{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.rev.vis{opacity:1;transform:translateY(0)}
+@keyframes sU{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fI{from{opacity:0}to{opacity:1}}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+@media(max-width:900px){
+  nav{padding:0 20px}.nl,.ncta{display:none}
+  .wrap{padding:0 20px}
+  .hgrid,.agrid,.slayout,.cgrid{grid-template-columns:1fr;gap:36px}
+  .hcard{display:none}
+  .srow{flex-direction:column}
+  .sb{border-right:none;border-bottom:1px solid var(--border)}
+  .vbox{padding:32px 24px}
+}
+</style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<nav id="mn">
+  <a href="#" class="nb">Ahmed Abosamra</a>
+  <ul class="nl">
+    <li><a href="#about">About</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#vision">Vision</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://www.linkedin.com/in/ahmed-abosamra-280159275" target="_blank" class="ncta">LinkedIn →</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+<div class="wrap">
+<div class="hgrid">
+<div>
+  <div class="chip">Available for Remote AI Projects</div>
+  <h1 class="h1">
+    <span style="display:block">Ahmed</span>
+    <span class="gr" style="display:block">Abosamra</span>
+  </h1>
+  <div class="roles">
+    <span class="rtag">AI Evaluation Specialist</span>
+    <span class="rtag">QA Contributor</span>
+    <span class="rtag">Arabic AI Expert</span>
+    <span class="rtag">Trust &amp; Safety</span>
+    <span class="rtag">Human-in-the-Loop</span>
+    <span class="rtag">Remote-First</span>
+  </div>
+  <p class="bio">Self-taught AI workforce professional who built real experience through practical contribution. Started from zero — evolved into an active contributor across multiple major AI ecosystems, evaluation systems, and multilingual workflows.</p>
+  <div class="actions">
+    <a href="https://www.linkedin.com/in/ahmed-abosamra-280159275" target="_blank" class="bs">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+      View LinkedIn
+    </a>
+    <a href="#contact" class="bo">Get in Touch</a>
+  </div>
+</div>
+<div class="hcard">
+  <p class="hcl">// At a Glance</p>
+  <div class="hcs">
+    <div class="hcst"><div class="hcn">7</div><div class="hcd">Career Phases</div></div>
+    <div class="hcst"><div class="hcn">5+</div><div class="hcd">AI Platforms</div></div>
+    <div class="hcst"><div class="hcn">2</div><div class="hcd">Languages</div></div>
+    <div class="hcst"><div class="hcn">∞</div><div class="hcd">Drive</div></div>
+  </div>
+  <div class="hdiv"></div>
+  <div class="hcf">
+    <div class="hcfl"><div class="hcfl-dot" style="background:#34d399"></div>Egyptian Arabic — Native</div>
+    <div class="hcfl"><div class="hcfl-dot" style="background:#38bdf8"></div>English — Professional</div>
+    <div class="hcfl"><div class="hcfl-dot" style="background:#f472b6"></div>Cairo, Egypt · Remote Ready 🌍</div>
+  </div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="wrap">
+  <p class="ey rev">Who I Am</p>
+  <h2 class="st rev">Self-Made.<br>AI-Focused.</h2>
+  <p class="ss rev">No traditional tech pathway. Just curiosity, discipline, and real project experience that compounds.</p>
+  <div class="srow rev">
+    <div class="sb"><div class="sbn">&lt;1yr</div><div class="sbl">Time to Break In</div></div>
+    <div class="sb"><div class="sbn">7</div><div class="sbl">Career Phases</div></div>
+    <div class="sb"><div class="sbn">5+</div><div class="sbl">AI Platforms</div></div>
+    <div class="sb"><div class="sbn">100%</div><div class="sbl">Remote</div></div>
+  </div>
+  <div class="agrid">
+    <div class="atext rev">
+      <p>Ahmed is a <strong>self-taught AI workforce professional</strong> who entered the AI industry not through a university degree or software engineering background — but through raw curiosity and an obsession with practical contribution.</p>
+      <p>His journey started by exploring remote work ecosystems and evolved rapidly into AI evaluation, quality assurance, language-focused projects, data operations, and large-scale AI workflows across multiple major platforms.</p>
+      <p>He specializes in <strong>Arabic language intelligence tasks</strong>, AI output evaluation, quality assurance, data annotation, content analysis, and AI improvement systems — areas where language expertise and analytical precision matter most.</p>
+      <p>Ahmed represents a new generation of AI professionals: practical, adaptive, remote-first, and focused on human-in-the-loop contributions that make AI systems genuinely better.</p>
+    </div>
+    <div class="aidcol rev">
+      <div class="idc"><div class="idico">🤖</div><div class="idtxt"><h4>AI Evaluation Specialist</h4><p>Assessing model outputs for quality, relevance & accuracy</p></div></div>
+      <div class="idc"><div class="idico">✅</div><div class="idtxt"><h4>Quality Assurance Contributor</h4><p>Structured QA workflows for AI improvement systems</p></div></div>
+      <div class="idc"><div class="idico">🌐</div><div class="idtxt"><h4>Arabic Language AI Contributor</h4><p>Native expertise for Arabic LLM evaluation & localization</p></div></div>
+      <div class="idc"><div class="idico">🛡️</div><div class="idtxt"><h4>Trust &amp; Safety Contributor</h4><p>Content analysis, review, and human feedback systems</p></div></div>
+      <div class="idc"><div class="idico">🔄</div><div class="idtxt"><h4>Human-in-the-Loop Specialist</h4><p>Operating inside AI training and feedback pipelines</p></div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey" class="s2">
+<div class="wrap">
+  <p class="ey rev">The Path</p>
+  <h2 class="st rev">Career Journey</h2>
+  <p class="ss rev">Seven distinct phases — each one building on the last.</p>
+  <div class="twrap">
+    <div class="tline"></div>
+    <div class="ti">
+      <div class="tdot"></div>
+      <div class="tnum">Phase 01 — Foundation</div>
+      <div class="tc"><h3>🌱 Discovering the Remote AI World</h3><p>Started from zero — searching for remote opportunities and online income ecosystems. Discovered crowdsourcing platforms, AI task systems, and digital workforce communities. Learned how remote work environments operate through direct project exposure.</p><div class="ttags"><span class="tt">Remote Work</span><span class="tt">Crowdsourcing</span><span class="tt">Self-Learning</span><span class="tt g">Digital Productivity</span></div></div>
+    </div>
+    <div class="ti">
+      <div class="tdot"></div>
+      <div class="tnum">Phase 02 — First Real AI Work</div>
+      <div class="tc"><h3>📋 Early AI Project Ecosystems</h3><p>Joined AI-related platforms and participated in data-focused projects. Contributed to data collection, annotation tasks, and language-based workflows. Built a strong understanding of how AI datasets are constructed and how quality is measured.</p><div class="ttags"><span class="tt">Data Annotation</span><span class="tt">Language Tasks</span><span class="tt g">Appen</span><span class="tt">Quality Focus</span></div></div>
+    </div>
+    <div class="ti">
+      <div class="tdot"></div>
+      <div class="tnum">Phase 03 — Multi-Platform Expansion</div>
+      <div class="tc"><h3>🔀 Expanding Across AI Ecosystems</h3><p>Worked across multiple AI-related environments simultaneously. Gained exposure to AI evaluation, data quality, task interpretation, content understanding, research workflows, and human feedback systems. Became highly comfortable with changing guidelines and project structures.</p><div class="ttags"><span class="tt">AI Evaluation</span><span class="tt">Human Feedback</span><span class="tt p">Multi-Platform</span><span class="tt">Research Workflows</span></div></div>
+    </div>
+    <div class="ti">
+      <div class="tdot"></div>
+      <div class="tnum">Phase 04 — Turing Ecosystem</div>
+      <div class="tc"><h3>⚙️ AI Quality Workflows at Scale</h3><p>Contributed through the Turing ecosystem to AI quality workflows, instruction interpretation, response review, and human judgment systems. Developed strong experience reviewing outputs, following strict guidelines, and maintaining consistent quality standards across evolving project requirements.</p><div class="ttags"><span class="tt g">Turing</span><span class="tt">Response Review</span><span class="tt">Quality Standards</span><span class="tt">Guideline Interpretation</span></div></div>
+    </div>
+    <div class="ti">
+      <div class="tdot"></div>
+      <div class="tnum">Phase 05 — QA Specialist Role</div>
+      <div class="tc"><h3>🔍 AI Quality Assurance Specialist</h3><p>Stepped into a formal QA role — reviewing AI-generated outputs, ensuring quality consistency, evaluating response relevance, identifying patterns, and contributing to human feedback loops. Applied structured guidelines at scale within AI improvement workflows.</p><div class="ttags"><span class="tt">QA Specialist</span><span class="tt">Pattern Recognition</span><span class="tt p">Human Feedback</span><span class="tt">Structured Guidelines</span></div></div>
+    </div>
+    <div class="ti">
+      <div class="tdot"></div>
+      <div class="tnum">Phase 06 — Arabic AI Specialization</div>
+      <div class="tc"><h3>🌙 Arabic Language AI Evaluation</h3><p>Worked on AI projects focused on Arabic language understanding, LLM quality improvement, response evaluation, AI output comparison, fact consistency, prompt understanding, and user intent interpretation. Native Arabic expertise became a key professional differentiator in global AI workflows.</p><div class="ttags"><span class="tt">Arabic NLP</span><span class="tt g">LLM Evaluation</span><span class="tt">Fact Validation</span><span class="tt">User Intent</span><span class="tt">Quality Scoring</span></div></div>
+    </div>
+    <div class="ti">
+      <div class="tdot"></div>
+      <div class="tnum">Phase 07 — Present Day</div>
+      <div class="tc"><h3>🚀 Multi-Ecosystem Active Contributor</h3><p>Currently active across multiple AI workforce platforms including Appen, Turing, Invisible, Welocalize, and related ecosystems. Contributing to annotation, evaluation, quality, and AI improvement workflows. Actively building toward full-time AI operations and QA career roles in international teams.</p><div class="ttags"><span class="tt g">Appen</span><span class="tt g">Turing</span><span class="tt g">Invisible</span><span class="tt g">Welocalize</span><span class="tt p">Full-Time Track</span></div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+<div class="wrap">
+  <p class="ey rev">What I Do</p>
+  <h2 class="st rev">Areas of Experience</h2>
+  <p class="ss rev">Practical AI contribution across real-world systems and workflows.</p>
+  <div class="egrid">
+    <div class="ec rev"><div class="en">01</div><div class="eico">🧠</div><h3>AI Evaluation &amp; Response Analysis</h3><p>Evaluating AI-generated outputs for accuracy, relevance, coherence, and quality. Comparing model responses and scoring AI behavior across diverse task types.</p></div>
+    <div class="ec rev"><div class="en">02</div><div class="eico">✅</div><h3>Quality Assurance &amp; Human Feedback</h3><p>Maintaining quality standards in AI training pipelines. Contributing to RLHF and human feedback loops that directly improve model behavior and output quality.</p></div>
+    <div class="ec rev"><div class="en">03</div><div class="eico">🌐</div><h3>Arabic Language AI Contribution</h3><p>Applying native Arabic expertise to LLM evaluation, localization, cultural relevance assessment, and multilingual AI quality workflows at a level that non-native speakers cannot replicate.</p></div>
+    <div class="ec rev"><div class="en">04</div><div class="eico">📊</div><h3>Data Annotation &amp; Collection</h3><p>Contributing to structured AI data pipelines with strong emphasis on consistency, accuracy, and strict adherence to annotation guidelines and quality standards.</p></div>
+    <div class="ec rev"><div class="en">05</div><div class="eico">🛡️</div><h3>Trust &amp; Safety Workflows</h3><p>Content review, content moderation concepts, and safety evaluation — ensuring AI outputs meet required standards and do not cause harm or policy violations.</p></div>
+    <div class="ec rev"><div class="en">06</div><div class="eico">🔎</div><h3>Prompt Understanding &amp; Analysis</h3><p>Interpreting complex instructions and prompts to produce accurate judgments. Understanding user intent and evaluating prompt quality across diverse domains.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- COMPANIES -->
+<section id="companies" class="s2">
+<div class="wrap">
+  <p class="ey rev">Ecosystems</p>
+  <h2 class="st rev">Platforms &amp; Environments</h2>
+  <p class="ss rev">Active across the world's leading AI workforce platforms and ecosystems.</p>
+  <div class="crow rev">
+    <div class="cp"><div class="cdot"></div>Appen</div>
+    <div class="cp"><div class="cdot"></div>Turing</div>
+    <div class="cp"><div class="cdot"></div>Invisible</div>
+    <div class="cp"><div class="cdot"></div>Welocalize</div>
+    <div class="cp"><div class="cdot"></div>Lyra Ecosystem</div>
+    <div class="cp"><div class="cdot"></div>AI Evaluation Systems</div>
+    <div class="cp"><div class="cdot"></div>Annotation Platforms</div>
+    <div class="cp"><div class="cdot"></div>Crowd Workforce</div>
+    <div class="cp"><div class="cdot"></div>Remote AI Operations</div>
+  </div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<div class="wrap">
+  <p class="ey rev">Capabilities</p>
+  <h2 class="st rev">Skills &amp; Expertise</h2>
+  <p class="ss rev">Built through real work — not classrooms.</p>
+  <div class="slayout">
+    <div class="sg rev">
+      <h4>// AI &amp; Data Skills</h4>
+      <div class="skr"><div class="skm"><span class="skn">AI Response Evaluation</span><span class="skp">93%</span></div><div class="skt"><div class="skf" data-w="0.93"></div></div></div>
+      <div class="skr"><div class="skm"><span class="skn">Data Annotation</span><span class="skp">91%</span></div><div class="skt"><div class="skf" data-w="0.91"></div></div></div>
+      <div class="skr"><div class="skm"><span class="skn">Quality Assurance</span><span class="skp">90%</span></div><div class="skt"><div class="skf" data-w="0.90"></div></div></div>
+      <div class="skr"><div class="skm"><span class="skn">Prompt Understanding</span><span class="skp">87%</span></div><div class="skt"><div class="skf" data-w="0.87"></div></div></div>
+      <div class="skr"><div class="skm"><span class="skn">LLM Evaluation</span><span class="skp">88%</span></div><div class="skt"><div class="skf" data-w="0.88"></div></div></div>
+      <div class="skr"><div class="skm"><span class="skn">Fact Validation</span><span class="skp">85%</span></div><div class="skt"><div class="skf" data-w="0.85"></div></div></div>
+    </div>
+    <div class="sg rev">
+      <h4>// Language &amp; Professional</h4>
+      <div class="skr"><div class="skm"><span class="skn">Egyptian Arabic (Native)</span><span class="skp">100%</span></div><div class="skt"><div class="skf" data-w="1"></div></div></div>
+      <div class="skr"><div class="skm"><span class="skn">Arabic Linguistics</span><span class="skp">96%</span></div><div class="skt"><div class="skf" data-w="0.96"></div></div></div>
+      <div class="skr"><div class="skm"><span class="skn">English Communication</span><span class="skp">82%</span></div><div class="skt"><div class="skf" data-w="0.82"></div></div></div>
+      <div class="skr"><div class="skm"><span class="skn">Critical Thinking</span><span class="skp">91%</span></div><div class="skt"><div class="skf" data-w="0.91"></div></div></div>
+      <div class="skr"><div class="skm"><span class="skn">Pattern Recognition</span><span class="skp">89%</span></div><div class="skt"><div class="skf" data-w="0.89"></div></div></div>
+      <div class="skr"><div class="skm"><span class="skn">Guideline Interpretation</span><span class="skp">92%</span></div><div class="skt"><div class="skf" data-w="0.92"></div></div></div>
+    </div>
+  </div>
+  <div class="rev" style="margin-top:44px">
+    <p class="ey" style="margin-top:0">All Skills</p>
+    <div class="tc2">
+      <span class="ctag">AI Evaluation</span><span class="ctag">Quality Review</span><span class="ctag">Human Feedback</span>
+      <span class="ctag">Trust &amp; Safety</span><span class="ctag">Content Moderation</span><span class="ctag">Arabic Linguistics</span>
+      <span class="ctag">Localization</span><span class="ctag">Data Annotation</span><span class="ctag">Response Ranking</span>
+      <span class="ctag">AI Training</span><span class="ctag">Research</span><span class="ctag">Remote Collaboration</span>
+      <span class="ctag">Digital Operations</span><span class="ctag">Attention to Detail</span><span class="ctag">Analytical Thinking</span>
+      <span class="ctag">Fact Validation</span><span class="ctag">LLM Evaluation</span><span class="ctag">User Intent Analysis</span>
+      <span class="ctag">Prompt Understanding</span><span class="ctag">AI Behavior Observation</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- STRENGTHS -->
+<section class="s2">
+<div class="wrap">
+  <p class="ey rev">What Sets Me Apart</p>
+  <h2 class="st rev">Professional Strengths</h2>
+  <div class="strgrid">
+    <div class="strc"><div class="strico">⚡</div><h3>Very Fast Learner</h3><p>Absorbs complex guidelines and new project systems rapidly — often productive from day one.</p></div>
+    <div class="strc"><div class="strico">🔄</div><h3>High Adaptability</h3><p>Comfortable with evolving environments, changing project requirements, and shifting guidelines.</p></div>
+    <div class="strc"><div class="strico">🌙</div><h3>Arabic Language Expert</h3><p>Native Egyptian Arabic speaker with deep linguistic and cultural understanding for AI tasks.</p></div>
+    <div class="strc"><div class="strico">🎯</div><h3>Pattern Recognition</h3><p>Strong ability to identify inconsistencies, patterns, and quality issues in AI outputs.</p></div>
+    <div class="strc"><div class="strico">🏠</div><h3>Remote Work Discipline</h3><p>Proven track record of delivering quality work independently in fully remote environments.</p></div>
+    <div class="strc"><div class="strico">🧩</div><h3>Quality-First Mindset</h3><p>Treats every task as a quality problem — attention to detail is not an afterthought, it's the default.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- VISION -->
+<section id="vision">
+<div class="wrap">
+  <p class="ey rev">Where I'm Going</p>
+  <h2 class="st rev">Career Vision</h2>
+  <p class="ss rev">From task contributor to full-time international AI professional.</p>
+  <div class="vbox rev">
+    <p class="vq">"My goal is to transition from task-based AI contribution into stable, full-time remote roles in AI operations, quality systems, and human feedback — while bringing deep Arabic language expertise to global AI teams that need it."</p>
+    <div class="vgs">
+      <div class="vg"><div class="vgd"></div>AI Operations</div>
+      <div class="vg"><div class="vgd"></div>Trust &amp; Safety</div>
+      <div class="vg"><div class="vgd"></div>AI Quality Systems</div>
+      <div class="vg"><div class="vgd"></div>Human Feedback Roles</div>
+      <div class="vg"><div class="vgd"></div>AI Evaluation Lead</div>
+      <div class="vg"><div class="vgd"></div>Workforce Operations</div>
+      <div class="vg"><div class="vgd"></div>International AI Teams</div>
+      <div class="vg"><div class="vgd"></div>Arabic AI Specialist</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="s2">
+<div class="wrap">
+  <div class="cgrid">
+    <div>
+      <p class="ey rev">Let's Connect</p>
+      <h2 class="ctabig rev">Open to<br><span class="hi">Opportunities.</span></h2>
+      <p class="ctasub rev">Available for remote AI evaluation, QA, data projects, multilingual workflows, and human feedback systems. Ready to contribute from day one.</p>
+    </div>
+    <div class="clnks">
+      <a href="https://www.linkedin.com/in/ahmed-abosamra-280159275" target="_blank" class="clnk rev">
+        <div class="clnico"><svg width="19" height="19" fill="#38bdf8" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></div>
+        <div class="clntxt"><span class="lbl">LinkedIn</span><span class="val">Ahmed Abosamra</span></div>
+      </a>
+      <div class="clnk rev" style="cursor:default">
+        <div class="clnico" style="background:rgba(52,211,153,.1)">📍</div>
+        <div class="clntxt"><span class="lbl">Location</span><span class="val">Cairo, Egypt — Remote Ready 🌍</span></div>
+      </div>
+      <div class="clnk rev" style="cursor:default">
+        <div class="clnico" style="background:rgba(244,114,182,.1)">⚡</div>
+        <div class="clntxt"><span class="lbl">Status</span><span class="val">Available for Remote AI Projects</span></div>
+      </div>
+      <div class="clnk rev" style="cursor:default">
+        <div class="clnico" style="background:rgba(129,140,248,.1)">🌙</div>
+        <div class="clntxt"><span class="lbl">Specialization</span><span class="val">Arabic Language AI · Evaluation · QA</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+  <div class="fi">
+    <span class="fb">Ahmed Abosamra</span>
+    <span class="fc">© 2025 · AI Specialist · Egypt · Remote-First</span>
+  </div>
+</div>
+</footer>
+
+<script>
+// Particle canvas
+const cv=document.getElementById('bg-canvas'),ctx=cv.getContext('2d');
+let W,H,pts=[];
+function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight}
+resize();window.addEventListener('resize',resize);
+const cols=['#38bdf8','#818cf8','#34d399','#f472b6'];
+for(let i=0;i<90;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.4+.4,a:Math.random()*.35+.08,c:cols[Math.floor(Math.random()*4)]});
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=p.c;ctx.globalAlpha=p.a;ctx.fill();
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+  });
+  ctx.globalAlpha=1;
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+    if(d<110){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle='#38bdf8';ctx.globalAlpha=(110-d)/110*.04;ctx.lineWidth=.5;ctx.stroke();}
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+
+// Nav scroll
+window.addEventListener('scroll',()=>document.getElementById('mn').classList.toggle('sc',window.scrollY>40));
+
+// Intersection observer
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('vis');
+      e.target.querySelectorAll('.skf').forEach(b=>b.style.transform=`scaleX(${b.dataset.w})`);
+    }
+  });
+},{threshold:.1,rootMargin:'0px 0px -36px 0px'});
+document.querySelectorAll('.rev,.ti,.ec,.strc').forEach((el,i)=>{
+  if(el.classList.contains('ec')||el.classList.contains('strc'))el.style.transitionDelay=`${(i%3)*.07}s`;
+  io.observe(el);
+});
+</script>
+</body>
+</html>
